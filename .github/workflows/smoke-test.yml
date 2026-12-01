@@ -59,7 +59,7 @@ jobs:
           # an unrun copy. While you are mid-track this only warns; once submission/
           # paper_url.txt holds a real URL (final state), it fails the build - a finished
           # track must not ship unexecuted deliverables. Fresh skeletons stay silent.
-          import json, glob, sys
+          import json, glob, os, sys
           url = ""
           try:
               url = open("submission/paper_url.txt").readline().strip()
@@ -73,9 +73,14 @@ jobs:
               except Exception:
                   continue
               code = [c for c in nb.get("cells", []) if c.get("cell_type") == "code"]
-              src = sum(len("".join(c.get("source", []))) for c in code)
+              has_code = any(
+                  line.strip() and not line.lstrip().startswith("#")
+                  for cell in code
+                  for line in "".join(cell.get("source", [])).splitlines()
+              )
               has_out = any(c.get("outputs") for c in code)
-              if code and src > 200 and not has_out:
+              is_final_capstone = final and os.path.basename(p) == "capstone.ipynb"
+              if (has_code or is_final_capstone) and not has_out:
                   kind = "error" if final else "warning"
                   print(f"::{kind} file={p}::{p} has filled code cells but no outputs - "
                         "did Colab save an unrun copy? Runtime -> Run all, then save again.")
