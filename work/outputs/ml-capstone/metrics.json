@@ -1,0 +1,99 @@
+{
+  "source": "warehouse",
+  "seed": 42,
+  "raw_rows": 584654,
+  "features": [
+    "log_impressions",
+    "prior_ctr_pct",
+    "prior_position"
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0"
+  },
+  "train_rows": 57431,
+  "train_clients": 29,
+  "train_base_rate": 0.2947537044453344,
+  "test_rows": 7089,
+  "test_clients": 11,
+  "test_positive": 4736,
+  "base_rate": 0.6680773028635915,
+  "largest_client_page_share": 0.4890675694738327,
+  "macro_ap_clients": 11,
+  "macro_average_precision": {
+    "baseline": 0.549162131123288,
+    "model": 0.505969600086182
+  },
+  "validation_average_precision": {
+    "Logistic regression": 0.46256130045285115,
+    "Histogram gradient boosting": 0.5121357970991423
+  },
+  "selected_model": "Histogram gradient boosting",
+  "baseline": {
+    "average_precision": 0.6693949740712005,
+    "roc_auc": 0.5149704661099689,
+    "precision_at": {
+      "20": 0.45,
+      "50": 0.4,
+      "100": 0.54,
+      "250": 0.648,
+      "500": 0.668
+    },
+    "recall_at": {
+      "20": 0.001900337837837838,
+      "50": 0.004222972972972973,
+      "100": 0.011402027027027027,
+      "250": 0.03420608108108108,
+      "500": 0.07052364864864864
+    }
+  },
+  "model": {
+    "average_precision": 0.7668202067932572,
+    "roc_auc": 0.6246229744805366,
+    "precision_at": {
+      "20": 0.85,
+      "50": 0.92,
+      "100": 0.92,
+      "250": 0.896,
+      "500": 0.858
+    },
+    "recall_at": {
+      "20": 0.0035895270270270272,
+      "50": 0.009712837837837838,
+      "100": 0.019425675675675675,
+      "250": 0.0472972972972973,
+      "500": 0.09058277027027027
+    }
+  },
+  "review_queue": "Model",
+  "model_top20": [
+    {
+      "reason": "HIGH_EXPOSURE",
+      "action": "Review ranking, demand and content freshness",
+      "count": 20,
+      "observed_declines": 17
+    }
+  ],
+  "recommended_top20": [
+    {
+      "reason": "HIGH_EXPOSURE",
+      "action": "Review ranking, demand and content freshness",
+      "count": 20,
+      "observed_declines": 17
+    }
+  ],
+  "review_context": {
+    "declined": {
+      "pages": 17,
+      "median_prior_impressions": 5484.0,
+      "median_prior_ctr_pct": 0.0
+    },
+    "did_not_decline": {
+      "pages": 3,
+      "median_prior_impressions": 3450.0,
+      "median_prior_ctr_pct": 0.0
+    }
+  }
+}
